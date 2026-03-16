@@ -1,0 +1,120 @@
+-- XXcut v11
+
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "XXcut v11",
+   LoadingTitle = "XXcut Hub",
+   LoadingSubtitle = "Admin & Troll Panel",
+   ConfigurationSaving = { Enabled = false }
+})
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UIS = game:GetService("UserInputService")
+local Camera = workspace.CurrentCamera
+
+-- FOV CIRCLE
+local FOV = 150
+
+local Circle = Drawing.new("Circle")
+Circle.Color = Color3.fromRGB(255,0,0)
+Circle.Thickness = 2
+Circle.NumSides = 100
+Circle.Radius = FOV
+Circle.Filled = false
+Circle.Visible = true
+
+game:GetService("RunService").RenderStepped:Connect(function()
+    local Viewport = Camera.ViewportSize
+    Circle.Position = Vector2.new(Viewport.X/2, Viewport.Y/2)
+end)
+
+-- ADMIN TAB
+local AdminTab = Window:CreateTab("Admin", 4483362458)
+
+AdminTab:CreateSlider({
+   Name = "WalkSpeed",
+   Range = {16,200},
+   Increment = 1,
+   CurrentValue = 16,
+   Callback = function(Value)
+      LocalPlayer.Character.Humanoid.WalkSpeed = Value
+   end
+})
+
+AdminTab:CreateSlider({
+   Name = "JumpPower",
+   Range = {50,200},
+   Increment = 5,
+   CurrentValue = 50,
+   Callback = function(Value)
+      LocalPlayer.Character.Humanoid.JumpPower = Value
+   end
+})
+
+AdminTab:CreateButton({
+   Name = "Fly",
+   Callback = function()
+      loadstring(game:HttpGet("https://pastebin.com/raw/3sK6f9iH"))()
+   end
+})
+
+AdminTab:CreateButton({
+   Name = "Invisible",
+   Callback = function()
+      for _,v in pairs(LocalPlayer.Character:GetDescendants()) do
+         if v:IsA("BasePart") then
+            v.Transparency = 1
+         end
+      end
+   end
+})
+
+-- TROLL TAB
+local TrollTab = Window:CreateTab("Troll", 4483362458)
+
+TrollTab:CreateButton({
+   Name = "Spin",
+   Callback = function()
+      local hrp = LocalPlayer.Character.HumanoidRootPart
+      while true do
+         hrp.CFrame = hrp.CFrame * CFrame.Angles(0, math.rad(25), 0)
+         task.wait()
+      end
+   end
+})
+
+TrollTab:CreateButton({
+   Name = "Fling",
+   Callback = function()
+      loadstring(game:HttpGet("https://pastebin.com/raw/zHbxp1iT"))()
+   end
+})
+
+-- VISUAL TAB
+local VisualTab = Window:CreateTab("Visual", 4483362458)
+
+VisualTab:CreateToggle({
+   Name = "Toggle FOV Circle",
+   CurrentValue = true,
+   Callback = function(Value)
+      Circle.Visible = Value
+   end
+})
+
+VisualTab:CreateSlider({
+   Name = "FOV Size",
+   Range = {50,400},
+   Increment = 5,
+   CurrentValue = FOV,
+   Callback = function(Value)
+      Circle.Radius = Value
+   end
+})
+
+Rayfield:Notify({
+   Title = "XXcut v11",
+   Content = "Loaded Successfully",
+   Duration = 5
+})
